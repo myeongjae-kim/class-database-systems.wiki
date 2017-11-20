@@ -37,7 +37,7 @@ This is an object of managing buffer frames. Pages of the DB are accessed only t
 
 Its duty is two things. First is requesting and releasing buffer frames, and second is buffer page replacing. The replacement algorithm is LRU. I have implemented it by using doubly linked list that an element is inserted or deleted from both side of head and tail.
 
-![The diagram of LRU list]()
+![The diagram of LRU list](./diagram/buff_man.png)
 
 **Initializing**
 
