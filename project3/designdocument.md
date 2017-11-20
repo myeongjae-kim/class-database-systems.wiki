@@ -27,7 +27,7 @@ The objective of is project is implementing buffer manager in the disk based B+T
 
 This is a layered diagram of the DBMS that I implemented.
 
-![The diagram of the DBMS]()
+![The diagram of the DBMS](./diagram/layer.png)
 
 ### 3-1. Objects to solve the problem
 
