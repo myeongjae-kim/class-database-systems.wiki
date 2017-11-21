@@ -20,7 +20,21 @@ The objective of is project is implementing buffer manager in the disk based B+T
 
 ### Buffer Cache
 
+The buffer cache is used when a bottle neck is occurred because of the difference of speed. The main memory accessing speed is very faster than accessing the disk. The objective of buffer cache in this project is reducing disk I/O by managing room in main memory.
+
+There is a assumption that a recently accessed page may be re-accessed in short time. This is called 'time loaclity'. Once a page is accessed from disk, the page will be stored in buffer cache which is in main memory for faster re-accessing.
+
+There is another assumption that a near pages of accessed page may be accessed soon. This is called 'space locality'. We can utilize 'space locality' by implementing 'pre-fetch' which is storing near pages of accessed page in buffer cache.
+
 ### Replacement algorithm
+
+The famous cache replacement algorithms are 'Least Recently Used(LRU)' and 'Most Recently Used(MRU)'. These have its own strength and weaknesses.
+
+In general situation, we can expect that the LRU algorithm shows better performance than MRU because a least recently used page is evicted from buffer cache.
+
+But there is a certain situation that the LRU shows worst performance. This situation is that accessing sequential pages iteratively yet the number of pages is slightly bigger than the size of the buffer cache. We can see 'zero cache hit' in this situation, so MRU algorithm shows much faster performance than the LRU.
+
+In this project, the buffer manager uses the LRU algorithm.
 
 ## 3. How to solve
 
