@@ -3,15 +3,14 @@
 ## 0. Table of contents
 1. [Abstract](#1-abstract)
 2. [Background Knowledge](#2-background-knowledge)
-   - [Atomic Snapshot](#atomic-snapshot)
-   - [Clean Double Collect](#clean-double-collect)
-   - [Make it Wait Free](#make-it-wait-free)
+   - [Buffer cache](#buffer-cache)
+   - [Replacement algorithm](#replacement-algorithm)
 3. [How to solve](#3-how-to-solve)
-   1. [Classes to solve the problem](#3-1-classes-to-solve-the-problem)
-      - [snapshot_t](#snapshot_t)
-      - [stamped_snap_t](#stamped_snap_t)
-      - [WFSnapshot_t](#wfsnapshot_t)
+   1. [Objects to solve the problem](#3-1-objects-to-solve-the-problem)
+      - [buf_mgr_t](#buf_mgr_t)
+      - [frame_object_t](#frame_object_t)
 4. [Result](#4-result)
+5. [Possibility of Improvement](#5-possibility-of-improvement)
 
 ## 1. Abstract
 
@@ -45,11 +44,13 @@ When initializing the buffer manager, pointers of every frame is inserted to lis
 
 **Frame Requesting**
 
-If a page is requested, the buffer manager tries to find a requested page in the list from the tail. If the requested page is not in the list, the first element of list will be removed from the list. If a dirty bit of the first element which is selected is set, page content will be written to disk. Here is the only point of eviction except shutting down of the DBMS.
+If a page is requested, the buffer manager tries to find a requested page in the frame array. If a page is in frame array, a pin count of the frame is increased by one and the address of it is returned.
+
+It a page is not in the frame array, the first element(frame) of the LRU list will be removed from the list. If the selected element(frame)'s dirty bit is set, page content will be written to disk. Here is the only point of eviction except shutting down of the DBMS.
 
 **Frame releasing**
 
-If an acquired frame is released, the buffer manager checks its pin count. If the pin count is zero, this frame is inserted to the tail of the LRU list.
+If an acquired frame is released, the buffer manager decreases its pin count by one. If the pin count is zero, this frame is inserted to the tail of the LRU list. If is it not zero, do nothing because this frame cannot be inserted to the LRU list.
 
 #### frame_object_t
 
