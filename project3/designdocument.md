@@ -102,7 +102,7 @@ We can see dramatic performance increase in sequential workload. As you can see,
 
 ![seq_100_with_no_buffer](./chart/seq_100.png)
 
-From '1024 buffers', running time is increased because there is a trade of cache hit ratio and buffer managing overhead. The bigger the buffer size is, the cache hit ratio will increase, but the needed time of searching certain page in the buffers will increase too.
+From '1024 buffers', running time is increased because there is a trade of cache hit ratio and buffer managing overhead. The bigger the buffer size is, the cache hit ratio will be increased, but the needed time of searching certain page in the buffers will be increased too.
 
 #### Random insertion/deletion of 100K records
 
