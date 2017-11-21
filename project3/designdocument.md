@@ -45,7 +45,7 @@ When initializing the buffer manager, pointers of every frame is inserted to lis
 
 **Frame Requesting**
 
-If a page is requested, the buffer manager tries to find a requested page in the list from the tail. If the requested page is not in the list, the first element of list will be removed from the list. If a dirty bit of the first element which is selected is set, page content will be written to disk.
+If a page is requested, the buffer manager tries to find a requested page in the list from the tail. If the requested page is not in the list, the first element of list will be removed from the list. If a dirty bit of the first element which is selected is set, page content will be written to disk. Here is the only point of eviction except shutting down of the DBMS.
 
 **Frame releasing**
 
@@ -56,40 +56,57 @@ If an acquired frame is released, the buffer manager checks its pin count. If th
 This is an inner object of the buffer manager. A frame is a wrapper of a page. This object has variables like 'is_dirty' or 'pin_count' which are used in buffer manager. This object is the most bottom of buffer manager layer. Accessing disk is occurred in the method 'read()' or 'write()' of this object.
 
 
-## 4. Result
+# 4. Result
 
+The sequential insertion/deletion of 100K records with the buffer manager is at most **ten times faster** than without the buffer manager (when buffer size is 256). The random insertion/deletion of 100K records with the buffer manager is at most **2.23 times faster** than without it (when buffer size is 2048).
 
+#### Sequential insertion/deletion of 100K records
 
-**\# of threads a cpu can handle: 48 (24 cores * 2 (hyperthreading))**
+Here is a chart. Elements are running time.
 
-| thread_num | first_try | second_try | third_try | fourth_try |
-| ---------- | --------- | ---------- | --------- | ---------- |
-| 1          | 145233584 | 144769195  | 145891657 | 145927639  |
-| 2          | 142425652 | 145481460  | 142923102 | 143546631  |
-| 4          | 91083404  | 89566675   | 88104561  | 92145322   |
-| 8          | 105104412 | 108549548  | 104139047 | 106465647  |
-| 16         | 46747033  | 44841679   | 45815768  | 46667219   |
-| 32         | 55472901  | 55273366   | 55351919  | 54959966   |
+| buffer_size  | average | first_try | second_try | third_try |
+| ------------ | ------- | --------- | ---------- | --------- |
+| No Buffer    | 134.05  | 119.95    | 128.62     | 153.57    |
+| 16 Buffers   | 20.47   | 21.33     | 20.22      | 19.85     |
+| 64 Buffers   | 20.05   | 20.41     | 19.82      | 19.93     |
+| 256 Buffers  | 13.90   | 13.87     | 13.97      | 13.87     |
+| 1024 Buffers | 16.68   | 16.54     | 17.23      | 16.26     |
+| 2048 Buffers | 23.74   | 24.05     | 23.48      | 23.68     |
 
-![Chart](https://hconnect.hanyang.ac.kr/2017_ITE4065_10074/2017_ITE4065_2012027390/raw/master/project3/chart/snapshot_chart_40.png)
+![seq_100_with_no_buffer](./chart/seq_100_with_no_buffer.png)
 
-Generally, throughput is decreased if the number of threads is increased. But eight threads' thoroughput is bigger than four threads' and 32 threads' throughput is bigger than 16 threads'. This is because the # of threads that a CPU can handle concurrently is bigger than the # of threads. If the # of threads is bigger than the # of threads concurrently run on the CPU, the graph will show no increase.
+We can see dramatic performance increase in sequential workload. As you can see, the best performace is shown at '256 buffers'. At below chart, 'No buffer' is removed so we can see the detailed performances of buffered insertion/deletion.
 
-Below is the result when the # of cores is just four.
+| buffer_size  | average | first_try | second_try | third_try |
+| ------------ | ------- | --------- | ---------- | --------- |
+| 16 Buffers   | 20.47   | 21.33     | 20.22      | 19.85     |
+| 64 Buffers   | 20.05   | 20.41     | 19.82      | 19.93     |
+| 256 Buffers  | 13.90   | 13.87     | 13.97      | 13.87     |
+| 1024 Buffers | 16.68   | 16.54     | 17.23      | 16.26     |
+| 2048 Buffers | 23.74   | 24.05     | 23.48      | 23.68     |
 
-**\# of cores of my labtop: 4 (no hyperthreading).**
+![seq_100_with_no_buffer](./chart/seq_100.png)
 
-| thread_num | first_try | second_try | third_try | fourth_try |
-| ---------- | --------- | ---------- | --------- | ---------- |
-| 1          | 94423421  | 95354458   | 98160371  | 97062241   |
-| 2          | 111293509 | 90894267   | 92427571  | 91468123   |
-| 4          | 63790462  | 55463272   | 54343774  | 54138055   |
-| 8          | 28394455  | 26547896   | 26161737  | 26091161   |
-| 16         | 14397366  | 14791636   | 14848807  | 14416742   |
-| 32         | 7183046   | 6985252    | 6987444   | 6886223    |
+From '1024 buffers', running time is increased because there is a trade of cache hit ratio and buffer managing overhead. The bigger the buffer size is, the cache hit ratio will increase, but the needed time of searching certain page in the buffers will increase too.
 
-![](https://hconnect.hanyang.ac.kr/2017_ITE4065_10074/2017_ITE4065_2012027390/raw/master/project3/chart/snapshot_char_4.png)
+#### Random insertion/deletion of 100K records
 
-Now we can see the descending chart.
+We can see different chart in random workload.
 
-The reason of the high throughput of 'first_try' may be the temperature of CPU. My labtop has no cooling fan so the temperatur of CPU rapidly increases. In the start, the CPU temperature was not high, so the throughputs are bigger than other tries. The 2nd, 3rd, 4th tries' result is quite similar.
+| buffer_size  | average | first_try | second_try | third_try |
+| ------------ | ------- | --------- | ---------- | --------- |
+| No buffer    | 154.98  | 143.77    | 161.75     | 159.41    |
+| 16 Buffers   | 183.71  | 177.87    | 193.03     | 180.23    |
+| 64 Buffers   | 152.88  | 155.45    | 151.61     | 151.59    |
+| 256 Buffers  | 134.24  | 119.51    | 144.66     | 138.56    |
+| 1024 Buffers | 88.90   | 79.85     | 96.07      | 90.78     |
+| 2048 Buffers | 69.05   | 60.59     | 71.51      | 75.05     |
+| 8192 Buffers | 82.96   | 84.83     | 79.56      | 84.5      |
+
+![seq_100_with_no_buffer](./chart/ran_100.png)
+
+Generally the cache hit ratio of random workload is lower than that of sequential workload. In '16 buffers', buffer managing overhead is bigger than the benefit of using buffer, so it is slower than 'no buffer'. You can see best performance in '2048' buffers. In the same reason with sequential workload, the running time is increased from '8192' buffers.
+
+# 5. Possibility of Improvement
+
+If the buffer managing overhead can be reduced, we can get a faster DBMS. When searching a page in buffer we iterate whole LRU list. If we use 'hash' or 'bloom filters' at checking page existence in buffer, the overhead will be reduced.
