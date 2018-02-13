@@ -62,25 +62,9 @@ The analysis pass for detecting winners and losers is optional for ARIES.
 
 ## 3. How to solve
 
-asdafasdafafwfdsdafc
+developing...
 
 ## 4. Result
 
-#### Two 1M Record Tables Join
-
-Test Procedure: Open two tables that has 1M records and join the tables.
-
-The buffer of below chart is the result buffer. One buffer size is same with page size (=4096 byte).
-
-| result_buffer_size | average | first_try | second_try | third_try |
-| ------------------ | ------- | :-------- | ---------- | --------- |
-| 1 Buffer           | 23.50   | 23.2      | 23.46      | 23.84     |
-| 2 Buffers          | 12.04   | 12.83     | 11.29      | 12.00     |
-| 4 Buffers          | 6.68    | 6.94      | 6.43       | 6.67      |
-| 8 Buffers          | 3.64    | 3.37      | 3.72       | 3.83      |
-| 16 Buffers         | 2.80    | 2.47      | 3.44       | 2.48      |
-| 64 Buffers         | 2.28    | 2.02      | 2.21       | 2.62      |
-| 512 Buffers        | 1.86    | 1.96      | 1.9        | 1.73      |
-
-![1M Join](./chart/join_chart.png)
+developing...
 
