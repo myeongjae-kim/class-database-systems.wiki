@@ -23,7 +23,7 @@ Join yields a cartesian product of two tables. Natural Join is a kind of join al
 
 'Natural join' is much narrower definition of join. It is a kind of the equi join that the target of equality checking is attributes of same name of each table.
 
-![Join diagram](chart/join_diagram.png)
+<img src="https://github.com/hrzon/Class_DatabaseSystems/blob/master/img/join_diagram.png" alt="Join Diagram" width="600px">
 
 ### **Sort-Merge Join**
 
@@ -57,7 +57,7 @@ while(to the end of at least one table) {
 
 The joined record is not directly saved to the disk. First it is stored in the buffer in the memory. If the buffer has no room, than buffer will be flushed.
 
-![result_buffer](chart/result_buffer.png)
+<img src="https://github.com/hrzon/Class_DatabaseSystems/blob/master/img/result_buffer.png" alt="result_buffer" width="600px">
 
 # 4. Result
 
@@ -77,5 +77,5 @@ The buffer of below chart is the result buffer. One buffer size is same with pag
 | 64 Buffers         | 2.28    | 2.02      | 2.21       | 2.62      |
 | 512 Buffers        | 1.86    | 1.96      | 1.9        | 1.73      |
 
-![1M Join](./chart/join_chart.png)
+<img src="https://github.com/hrzon/Class_DatabaseSystems/blob/master/img/join_chart.png" alt="1M Join" width="600px">
 
