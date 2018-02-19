@@ -1,21 +1,25 @@
 # Project4: Join Table
 
-## 0. Table of contents
-1. [Abstract](#1-abstract)
-2. [Background Knowledge](#2-background-knowledge)
-   - [Natural Join](#natural-join)
-   - [Sort Merge Join](#sort-merge-join)
-3. [How to solve](#3-how-to-solve)
-   - [Result Buffer](#result-buffer)
-4. [Result](#4-result)
+## Table of contents
 
-## 1. Abstract
+* [Project4: Join Table](#project4-join-table)
+  * [0\. Table of contents](#0-table-of-contents)
+  * [1\. Abstract](#1-abstract)
+  * [2\. Background knowledge](#2-background-knowledge)
+    * [Natural Join](#natural-join)
+    * [Sort\-Merge Join](#sort-merge-join)
+  * [3\. How to solve](#3-how-to-solve)
+    * [Result buffer](#result-buffer)
+* [4\. Result](#4-result)
+    * [Two 1M Record Tables Join](#two-1m-record-tables-join)
+
+## [1. Abstract](#table-of-contents)
 
 The objective of is project is implementing join function which can do the natrual join.
 
-## 2. Background knowledge
+## [2. Background knowledge](#table-of-contents)
 
-### Natural Join
+### [Natural Join](#table-of-contents)
 
 Join yields a cartesian product of two tables. Natural Join is a kind of join algorithm. 'Theta join' is widest definition of the join. It just makes carteian product of two tables, and the result is filtered by a condition which is called 'theta'.
 
@@ -25,13 +29,13 @@ Join yields a cartesian product of two tables. Natural Join is a kind of join al
 
 <img src="https://github.com/hrzon/Class_DatabaseSystems/blob/master/img/join_diagram.png" alt="Join Diagram" width="600px">
 
-### **Sort-Merge Join**
+### [Sort-Merge Join](#table-of-contents)
 
 The sort-merge join is an algorithm to generate joined table. It is used when a join is the equi join. To run sort-merge join, tables already must be sorted. In this project, we will join tables, and a target attribute of equality checking is a primary key.
 
 The index system is B+Tree, so primary keys are already sorted. We will iterate from the first key to the last key of both tables.
 
-## 3. How to solve
+## [3. How to solve](#table-of-contents)
 
 - Keys are already sorted.
 - Each key is unique.
@@ -53,15 +57,15 @@ while(to the end of at least one table) {
 }
 ```
 
-### Result buffer
+### [Result buffer](#table-of-contents)
 
 The joined record is not directly saved to the disk. First it is stored in the buffer in the memory. If the buffer has no room, than buffer will be flushed.
 
 <img src="https://github.com/hrzon/Class_DatabaseSystems/blob/master/img/result_buffer.png" alt="result_buffer" width="600px">
 
-# 4. Result
+## [4. Result](#table-of-contents)
 
-#### Two 1M Record Tables Join
+#### [Two 1M Record Tables Join](#table-of-contents)
 
 Test Procedure: Open two tables that has 1M records and join the tables.
 
