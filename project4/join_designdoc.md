@@ -2,14 +2,12 @@
 
 ## Table of contents
 
-* [Project4: Join Table](#project4-join-table)
-  * [0\. Table of contents](#0-table-of-contents)
-  * [1\. Abstract](#1-abstract)
-  * [2\. Background knowledge](#2-background-knowledge)
-    * [Natural Join](#natural-join)
-    * [Sort\-Merge Join](#sort-merge-join)
-  * [3\. How to solve](#3-how-to-solve)
-    * [Result buffer](#result-buffer)
+* [1\. Abstract](#1-abstract)
+* [2\. Background knowledge](#2-background-knowledge)
+  * [Natural Join](#natural-join)
+  * [Sort\-Merge Join](#sort-merge-join)
+* [3\. How to solve](#3-how-to-solve)
+  * [Result buffer](#result-buffer)
 * [4\. Result](#4-result)
     * [Two 1M Record Tables Join](#two-1m-record-tables-join)
 
