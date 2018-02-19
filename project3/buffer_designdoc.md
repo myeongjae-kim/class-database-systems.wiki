@@ -1,24 +1,28 @@
 # Project3: Buffer Management
 
-## 0. Table of contents
-1. [Abstract](#1-abstract)
-2. [Background Knowledge](#2-background-knowledge)
-   - [Buffer cache](#buffer-cache)
-   - [Replacement algorithm](#replacement-algorithm)
-3. [How to solve](#3-how-to-solve)
-   1. [Objects to solve the problem](#3-1-objects-to-solve-the-problem)
-      - [buf_mgr_t](#buf_mgr_t)
-      - [frame_object_t](#frame_object_t)
-4. [Result](#4-result)
-5. [Possibility of Improvement](#5-possibility-of-improvement)
+## Table of contents
 
-## 1. Abstract
+* [1\. Abstract](#1-abstract)
+* [2\. Background knowledge](#2-background-knowledge)
+  * [Buffer Cache](#buffer-cache)
+  * [Replacement algorithm](#replacement-algorithm)
+* [3\. How to solve](#3-how-to-solve)
+  * [3\-1\. Objects to solve the problem](#3-1-objects-to-solve-the-problem)
+    * [buf\_mgr\_t](#buf_mgr_t)
+    * [frame\_object\_t](#frame_object_t)
+* [4\. Result](#4-result)
+    * [Sequential insertion/deletion of 100K records](#sequential-insertiondeletion-of-100k-records)
+    * [Random insertion/deletion of 100K records](#random-insertiondeletion-of-100k-records)
+* [5\. Possibility of Improvement](#5-possibility-of-improvement)
+
+
+## [1. Abstract](#table-of-contents)
 
 The objective of is project is implementing buffer manager in the disk based B+Tree which I implemented at before project.
 
-## 2. Background knowledge
+## [2. Background knowledge](#table-of-contents)
 
-### Buffer Cache
+### [Buffer Cache](#table-of-contents)
 
 The buffer cache is used when a bottle neck is occurred because of the difference of speed. The main memory accessing speed is very faster than accessing the disk. The objective of buffer cache in this project is reducing disk I/O by managing room in main memory.
 
@@ -26,7 +30,7 @@ There is a assumption that a recently accessed page may be re-accessed in short 
 
 There is another assumption that a near pages of accessed page may be accessed soon. This is called 'space locality'. We can utilize 'space locality' by implementing 'pre-fetch' which is storing near pages of accessed page in buffer cache.
 
-### Replacement algorithm
+### [Replacement algorithm](#table-of-contents)
 
 The famous cache replacement algorithms are 'Least Recently Used(LRU)' and 'Most Recently Used(MRU)'. These have its own strength and weaknesses.
 
@@ -36,15 +40,15 @@ But there is a certain situation that the LRU shows worst performance. This situ
 
 In this project, the buffer manager uses the LRU algorithm.
 
-## 3. How to solve
+## [3. How to solve](#table-of-contents)
 
 This is a layered diagram of the DBMS that I implemented.
 
 <img src="https://github.com/hrzon/Class_DatabaseSystems/blob/master/img/layer.png" alt="The diagram of the DBMS" width="600px">
 
-### 3-1. Objects to solve the problem
+### [3-1. Objects to solve the problem](#table-of-contents)
 
-#### buf_mgr_t
+#### [buf_mgr_t](#table-of-contents)
 
 This is an object of managing buffer frames. Pages of the DB are accessed only through this object.
 
@@ -71,11 +75,11 @@ If an acquired frame is released, the buffer manager decreases its pin count by 
 This is an inner object of the buffer manager. A frame is a wrapper of a page. This object has variables like 'is_dirty' or 'pin_count' which are used in buffer manager. This object is the most bottom of buffer manager layer. Accessing disk is occurred in the method 'read()' or 'write()' of this object.
 
 
-# 4. Result
+## [4. Result](#table-of-contents)
 
 The sequential insertion/deletion of 100K records with the buffer manager is at most **ten times faster** than without the buffer manager (when buffer size is 256). The random insertion/deletion of 100K records with the buffer manager is at most **2.23 times faster** than without it (when buffer size is 2048).
 
-#### Sequential insertion/deletion of 100K records
+#### [Sequential insertion/deletion of 100K records](#table-of-contents)
 
 Here is a chart. Elements are running time.
 
@@ -104,7 +108,7 @@ We can see dramatic performance increase in sequential workload. As you can see,
 
 From '1024 buffers', running time is increased because there is a trade of cache hit ratio and buffer managing overhead. The bigger the buffer size is, the cache hit ratio will be increased, but the needed time of searching certain page in the buffers will be increased too.
 
-#### Random insertion/deletion of 100K records
+#### [Random insertion/deletion of 100K records](#table-of-contents)
 
 We can see different chart in random workload.
 
@@ -122,6 +126,6 @@ We can see different chart in random workload.
 
 Generally the cache hit ratio of random workload is lower than that of sequential workload. In '16 buffers', buffer managing overhead is bigger than the benefit of using buffer, so it is slower than 'no buffer'. You can see best performance in '2048' buffers. In the same reason with sequential workload, the running time is increased from '8192' buffers.
 
-# 5. Possibility of Improvement
+## [5. Possibility of Improvement](#table-of-contents)
 
 If the buffer managing overhead can be reduced, we can get a faster DBMS. When searching a page in buffer we iterate whole LRU list. If we use 'hash' or 'bloom filters' at checking page existence in buffer, the overhead will be reduced.
