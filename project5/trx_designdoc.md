@@ -1,21 +1,22 @@
 # Project5: Transaction Logging & Recovery
 
-## 0. Table of contents
-1. [Abstract](#1-abstract)
-2. [Background Knowledge](#2-background-knowledge)
-   - [Natural Join](#natural-join)
-   - [Sort Merge Join](#sort-merge-join)
-3. [How to solve](#3-how-to-solve)
-   - [Result Buffer](#result-buffer)
-4. [Result](#4-result)
+## Table of contents
 
-## 1. Abstract
+* [1\. Abstract](#1-abstract)
+* [2\. Background knowledge](#2-background-knowledge)
+  * [Transaction](#transaction)
+  * [The Logging Protocol](#the-logging-protocol)
+  * [The Recovery Protocol](#the-recovery-protocol)
+* [3\. How to solve](#3-how-to-solve)
+* [4\. Result](#4-result)
+
+## [1. Abstract](#table-of-contents)
 
 The objective of is project is implementing logging and recovery protocol which is called ARIES.
 
-## 2. Background knowledge
+## [2. Background knowledge](#table-of-contents)
 
-### Transaction
+### [Transaction](#table-of-contents)
 
 Transaction is an abstraction for dealing with multiple query concurrently. It has properties that is called ACID. We need to preserve these properties for correct operations.
 
@@ -31,7 +32,7 @@ The ACID is an acronym of Atomicity, Consistency, Isolation, Durability.
 
 But in this project, we are not in the concurrent environment. What we need to preserve are atomicity, consistency, durability, without isolation. The logging and recovery protocol is an implementation for preserving the properites.
 
-### The Logging Protocol
+### [The Logging Protocol](#table-of-contents)
 
 We will use steal, no force policy. The steal policy is that a dirty page can be written to disk when it has a data of working(=not yet committed) transaction. The no force policy is that making disk writes as little as possible. The force policy will write changed data of database to a disk at every update. The no force policy does not write data disk at every update. It writes data when it only needs to be. Below is the two points of disk write.
 
@@ -44,7 +45,7 @@ The principle: Logs should precede corresopnding data.
    I.e. transaction is not committed until all of its log records including its “commit”
    record are on the stable log.
 
-### The Recovery Protocol
+### [The Recovery Protocol](#table-of-contents)
 
 Now we have logs. When DB is crahsed, these logs are used for recovery. There are two recovery policy.
 
@@ -60,11 +61,11 @@ The repeating history which is called as ARIES(*Algorithms for Recovery and Isol
 
 The analysis pass for detecting winners and losers is optional for ARIES.
 
-## 3. How to solve
+## [3. How to solve](#table-of-contents)
 
 developing...
 
-## 4. Result
+## [4. Result](#table-of-contents)
 
 developing...
 
