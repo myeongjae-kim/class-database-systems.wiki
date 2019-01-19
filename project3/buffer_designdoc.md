@@ -44,7 +44,7 @@ In this project, the buffer manager uses the LRU algorithm.
 
 This is a layered diagram of the DBMS that I implemented.
 
-<img src="https://github.com/hrzon/Class_DatabaseSystems/blob/master/img/layer.png" alt="The diagram of the DBMS" width="600px">
+<img src="https://github.com/myeongjae-kim/class-database-systems/blob/master/img/layer.png" alt="The diagram of the DBMS" width="600px">
 
 ### [3-1. Objects to solve the problem](#table-of-contents)
 
@@ -54,7 +54,7 @@ This is an object of managing buffer frames. Pages of the DB are accessed only t
 
 Its duty is two things. First is requesting and releasing buffer frames, and second is buffer page replacing. The replacement algorithm is LRU. I have implemented it by using doubly linked list that an element is inserted or deleted from both side of head and tail.
 
-<img src="https://github.com/hrzon/Class_DatabaseSystems/blob/master/img/buff_man.png" alt="The diagram of LRU list" width="600px">
+<img src="https://github.com/myeongjae-kim/class-database-systems/blob/master/img/buff_man.png" alt="The diagram of LRU list" width="600px">
 
 **Initializing**
 
@@ -92,7 +92,7 @@ Here is a chart. Elements are running time.
 | 1024 Buffers | 16.68   | 16.54     | 17.23      | 16.26     |
 | 2048 Buffers | 23.74   | 24.05     | 23.48      | 23.68     |
 
-<img src="https://github.com/hrzon/Class_DatabaseSystems/blob/master/img/seq_100_with_no_buffer.png" alt="seq_100_with_no_buffer" width="600px">
+<img src="https://github.com/myeongjae-kim/class-database-systems/blob/master/img/seq_100_with_no_buffer.png" alt="seq_100_with_no_buffer" width="600px">
 
 We can see dramatic performance increase in sequential workload. As you can see, the best performace is shown at '256 buffers'. At below chart, 'No buffer' is removed so we can see the detailed performances of buffered insertion/deletion.
 
@@ -104,7 +104,7 @@ We can see dramatic performance increase in sequential workload. As you can see,
 | 1024 Buffers | 16.68   | 16.54     | 17.23      | 16.26     |
 | 2048 Buffers | 23.74   | 24.05     | 23.48      | 23.68     |
 
-<img src="https://github.com/hrzon/Class_DatabaseSystems/blob/master/img/seq_100.png" alt="seq_100_buffer" width="600px">
+<img src="https://github.com/myeongjae-kim/class-database-systems/blob/master/img/seq_100.png" alt="seq_100_buffer" width="600px">
 
 From '1024 buffers', running time is increased because there is a trade of cache hit ratio and buffer managing overhead. The bigger the buffer size is, the cache hit ratio will be increased, but the needed time of searching certain page in the buffers will be increased too.
 
@@ -122,7 +122,7 @@ We can see different chart in random workload.
 | 2048 Buffers | 69.05   | 60.59     | 71.51      | 75.05     |
 | 8192 Buffers | 82.96   | 84.83     | 79.56      | 84.5      |
 
-<img src="https://github.com/hrzon/Class_DatabaseSystems/blob/master/img/ran_100.png" alt="ran_100_buffer" width="600px">
+<img src="https://github.com/myeongjae-kim/class-database-systems/blob/master/img/ran_100.png" alt="ran_100_buffer" width="600px">
 
 Generally the cache hit ratio of random workload is lower than that of sequential workload. In '16 buffers', buffer managing overhead is bigger than the benefit of using buffer, so it is slower than 'no buffer'. You can see best performance in '2048' buffers. In the same reason with sequential workload, the running time is increased from '8192' buffers.
 
